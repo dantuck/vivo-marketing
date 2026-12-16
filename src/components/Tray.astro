@@ -1,0 +1,247 @@
+---
+const RELEASES = 'https://github.com/dantuck/vivo-tray/releases/latest'
+
+// The newest build, read when the site is built; the releases page is the fallback.
+let version: string | null = null
+let download = RELEASES
+try {
+  const res = await fetch('https://api.github.com/repos/dantuck/vivo-tray/releases/latest', {
+    headers: { 'User-Agent': 'vivo-marketing-site', Accept: 'application/vnd.github+json' },
+  })
+  if (res.ok) {
+    const release = await res.json()
+    const dmg = (release.assets ?? []).find((a: { name: string }) => a.name.endsWith('.dmg'))
+    if (dmg?.browser_download_url) {
+      download = dmg.browser_download_url
+      version = String(release.tag_name ?? '').replace(/^v/, '') || null
+    }
+  }
+} catch {
+  // keep the fallback
+}
+
+const points = [
+  {
+    title: 'Health at a glance',
+    body: 'The icon is two pages. A green check when every backup is fresh, an orange ! and a count when something is not, blue dots while one runs.',
+  },
+  {
+    title: 'Back up and verify',
+    body: 'Start a backup from the panel, or read a sample of a repository back to prove it restores. Each off-site copy has its own Verify.',
+  },
+  {
+    title: 'Know what is next',
+    body: 'Next run, newest snapshot, gaps in the last week, and how far back you can restore, for every task.',
+  },
+  {
+    title: 'A notification when it breaks',
+    body: 'You hear about a new problem once. Not on every check.',
+  },
+]
+
+const tasks = [
+  { name: 'filecabinet', note: '3h ago', fill: 8, remote: null },
+  { name: 'synology', note: '3h ago', fill: 8, remote: '30h / 48h' },
+  { name: 'photos', note: '13h ago', fill: 27, remote: null },
+]
+---
+
+<section class="tray" id="tray">
+  <div class="inner">
+    <p class="label">Menu bar app</p>
+    <h2>Your backups,<br />in the menu bar.</h2>
+
+    <div class="layout">
+      <div class="copy">
+        <p class="lead">
+          Vivo for macOS asks <code>vivo</code> how things stand and shows it in one click. You do not
+          open a terminal to find out whether last night's backup worked.
+        </p>
+
+        <ul class="points">
+          {points.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="cta">
+          <a href={download} class="btn-primary">Download for macOS{version ? ` · ${version}` : ''}</a>
+          <a href="https://github.com/dantuck/vivo-tray" target="_blank" rel="noopener" class="btn-secondary">
+            View on GitHub
+          </a>
+        </div>
+        <p class="fine">
+          macOS 12 or later, Apple silicon. Signed and notarized, and it updates itself. It needs vivo
+          installed: it never reads your config or repositories itself, it only asks vivo.
+        </p>
+      </div>
+
+      <div class="shot" role="img" aria-label="The Vivo panel: all tasks healthy, with each task's latest backup, off-site copies and next run">
+        <div class="panel" aria-hidden="true">
+          <div class="head">
+            <span class="ring"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg></span>
+            <div>
+              <strong>All backups healthy</strong>
+              <small>3 tasks · checked just now</small>
+            </div>
+          </div>
+          {tasks.map((t) => (
+            <div class="row">
+              <div class="line">
+                <span class="name">{t.name}</span>
+                <span class="when">{t.note}</span>
+              </div>
+              <div class="meter"><i style={`width:${t.fill}%`}></i></div>
+              {t.remote && <div class="behind">remote {t.remote}</div>}
+            </div>
+          ))}
+          <div class="foot">
+            <span>Next backup tonight 03:00</span>
+            <span class="chip">Verify</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tray {
+    background: var(--bg2);
+    padding: 80px 48px;
+    transition: background 0.2s;
+  }
+
+  .inner { max-width: 900px; margin: 0 auto; }
+
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 40px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .lead { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+  .lead code {
+    font-size: 13px;
+    background: var(--bg3);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  .points { list-style: none; display: grid; gap: 20px; margin-bottom: 32px; }
+  .points h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .points p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: opacity 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: background 0.15s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--bg3); }
+
+  .fine { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .shot { display: flex; justify-content: center; }
+
+  .panel {
+    width: 100%;
+    max-width: 300px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.25);
+    display: grid;
+    gap: 14px;
+  }
+
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head strong { display: block; font-size: 14px; color: var(--text); }
+  .head small { font-size: 12px; color: var(--muted); }
+  .ring {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .row { display: grid; gap: 6px; }
+  .line { display: flex; justify-content: space-between; font-size: 13px; }
+  .name { color: var(--text); font-weight: 600; }
+  .when { color: var(--muted); }
+  .meter { height: 6px; border-radius: 3px; background: var(--bg3); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .behind { font-size: 11px; color: #f59e0b; }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2px 10px;
+    color: var(--text);
+  }
+
+  @media (max-width: 768px) {
+    .tray { padding: 64px 20px; }
+    .layout { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  @media (max-width: 600px) {
+    .tray { padding: 56px 16px; }
+    .cta a { flex: 1 1 100%; text-align: center; }
+  }
+</style>
