@@ -1,7 +1,12 @@
 ---
+interface Entry {
+  scope: string | null;
+  text: string;
+}
+
 interface ReleaseSection {
   title: string;
-  entries: string[];
+  entries: Entry[];
 }
 
 interface Release {
@@ -40,9 +45,12 @@ try {
             entries: sLines
               .slice(1)
               .filter(l => l.startsWith('* '))
-              .map(l =>
-                l.slice(2).replace(/\s*\(\[[a-f0-9]{7,}\]\([^)]+\)\)/g, '').trim(),
-              ),
+              .map((l): Entry => {
+                const line = l.slice(2).replace(/\s*\(\[[a-f0-9]{7,}\]\([^)]+\)\)/g, '').trim();
+                // release-please writes "**scope:** what changed"; show the scope in bold rather than the asterisks.
+                const m = line.match(/^\*\*([^*]+?):\*\*\s*(.*)$/);
+                return m ? { scope: m[1], text: m[2] } : { scope: null, text: line };
+              }),
           };
         })
         .filter(s => s.entries.length > 0);
@@ -71,7 +79,7 @@ try {
               <div class="section">
                 <p class="section-title">{s.title}</p>
                 <ul role="list">
-                  {s.entries.map(e => <li>{e}</li>)}
+                  {s.entries.map(e => <li>{e.scope && <strong>{e.scope}: </strong>}{e.text}</li>)}
                 </ul>
               </div>
             ))}
@@ -165,6 +173,8 @@ try {
     position: relative;
     line-height: 1.6;
   }
+
+  li strong { color: var(--text); font-weight: 600; }
 
   li::before {
     content: '·';

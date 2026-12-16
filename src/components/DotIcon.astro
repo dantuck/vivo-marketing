@@ -23,16 +23,16 @@ const dots: Dot[] = [];
 // Dim grid
 for (let row = 0; row < ROWS; row++)
   for (let c = 0; c < COLS; c++)
-    dots.push({ x: ox + c * pitch, y: oy + row * pitch, r: r_dim, fill: '#2a3555' });
+    dots.push({ x: ox + c * pitch, y: oy + row * pitch, r: r_dim, fill: 'var(--logo-dim)' });
 
 // V (cols 0–4)
 G.V.forEach((row, ri) => row.forEach((on, ci) => {
-  if (on) dots.push({ x: ox + ci * pitch, y: oy + ri * pitch, r: r_lit, fill: '#f1f5f9' });
+  if (on) dots.push({ x: ox + ci * pitch, y: oy + ri * pitch, r: r_lit, fill: 'var(--logo-lit)' });
 }));
 
 // K (cols 6–10)
 G.K.forEach((row, ri) => row.forEach((on, ci) => {
-  if (on) dots.push({ x: ox + (ci + 6) * pitch, y: oy + ri * pitch, r: r_lit, fill: '#34d399' });
+  if (on) dots.push({ x: ox + (ci + 6) * pitch, y: oy + ri * pitch, r: r_lit, fill: 'var(--accent)' });
 }));
 ---
 
@@ -45,6 +45,6 @@ G.K.forEach((row, ri) => row.forEach((on, ci) => {
   role="img"
 >
   {dots.map(d => (
-    <circle cx={d.x} cy={d.y} r={d.r} fill={d.fill} />
+    <circle cx={d.x} cy={d.y} r={d.r} style={`fill:${d.fill}`} />
   ))}
 </svg>
