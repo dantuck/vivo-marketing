@@ -7,44 +7,46 @@ const G: Record<string, number[][]> = {
   K: [[1,0,0,0,1],[1,0,0,1,0],[1,0,1,0,0],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1]],
 };
 
-const COLS  = 11; // V(5) + gap(1) + K(5)
-const ROWS  = 7;
-const pad   = size * 0.14;
-const pitch = (size - pad * 2) / Math.max(COLS, ROWS);
-const r_lit = pitch * 0.38;
-const r_dim = pitch * 0.20;
-const ox    = (size - COLS * pitch) / 2 + pitch / 2;
-const oy    = (size - ROWS * pitch) / 2 + pitch / 2;
-const br    = size * 0.14; // border radius
+// Same dot geometry and theme colours as DotLogo, so the mark reads as a crop of the banner
+const COLS  = 13; // pad(1) + V(5) + gap(1) + K(5) + pad(1)
+const ROWS  = 9;  // pad(1) + glyph(7) + pad(1)
+const PITCH = 9;
+const R_LIT = 3.2;
+const R_DIM = 1.8;
+const W = COLS * PITCH;
+const H = ROWS * PITCH;
+
+const lit = new Map<string, string>();
+const place = (key: string, startCol: number, fill: string) =>
+  G[key].forEach((row, r) => row.forEach((on, c) => {
+    if (on) lit.set(`${c + startCol},${r + 1}`, fill);
+  }));
+place('V', 1, 'var(--logo-lit)');
+place('K', 7, 'var(--accent)');
 
 interface Dot { x: number; y: number; r: number; fill: string }
 const dots: Dot[] = [];
-
-// Dim grid
 for (let row = 0; row < ROWS; row++)
-  for (let c = 0; c < COLS; c++)
-    dots.push({ x: ox + c * pitch, y: oy + row * pitch, r: r_dim, fill: 'var(--logo-dim)' });
-
-// V (cols 0–4)
-G.V.forEach((row, ri) => row.forEach((on, ci) => {
-  if (on) dots.push({ x: ox + ci * pitch, y: oy + ri * pitch, r: r_lit, fill: 'var(--logo-lit)' });
-}));
-
-// K (cols 6–10)
-G.K.forEach((row, ri) => row.forEach((on, ci) => {
-  if (on) dots.push({ x: ox + (ci + 6) * pitch, y: oy + ri * pitch, r: r_lit, fill: 'var(--accent)' });
-}));
+  for (let c = 0; c < COLS; c++) {
+    const fill = lit.get(`${c},${row}`);
+    dots.push({
+      x: (c + 0.5) * PITCH,
+      y: (row + 0.5) * PITCH,
+      r: fill ? R_LIT : R_DIM,
+      fill: fill ?? 'var(--logo-dim)',
+    });
+  }
 ---
 
 <svg
-  width={size}
+  width={Math.round(size * W / H)}
   height={size}
-  viewBox={`0 0 ${size} ${size}`}
+  viewBox={`0 0 ${W} ${H}`}
   xmlns="http://www.w3.org/2000/svg"
   aria-label="vivo·keep icon"
   role="img"
 >
   {dots.map(d => (
-    <circle cx={d.x} cy={d.y} r={d.r} style={`fill:${d.fill}`} />
+    <circle cx={d.x} cy={d.y} r={d.r} style={`fill: ${d.fill}`} />
   ))}
 </svg>
