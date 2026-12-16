@@ -58,4 +58,7 @@ html {
 
 body {
   overflow-x: hidden;
+  /* `hidden` would make body a scroll container (overflow-y turns into auto), and the sticky top bar would then
+     stick to body, which never scrolls, instead of the window. `clip` cuts off overflow without that. */
+  overflow-x: clip;
 }
