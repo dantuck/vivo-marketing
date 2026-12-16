@@ -11,6 +11,8 @@
   --code-bg: #0d1117;
   --code-text: #e6edf3;
   --code-muted: #94a3b8;
+  --logo-lit: #f1f5f9;
+  --logo-dim: #2a3555;
   --warn: #f59e0b;
 }
 
@@ -21,6 +23,8 @@
   --accent: #10b981;
   --accent2: #059669;
   --accent-text: #04744e;
+  --logo-lit: #0f172a;
+  --logo-dim: #cbd5e1;
   --text: #0f172a;
   --muted: #586579;
   --border: #cbd5e1;
