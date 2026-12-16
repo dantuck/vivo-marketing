@@ -12,6 +12,11 @@ import QuickStart from '../components/QuickStart.astro'
 import Scheduling from '../components/Scheduling.astro'
 import Install from '../components/Install.astro'
 import Footer from '../components/Footer.astro'
+
+const title = 'vivo·keep — Encrypted backups. Synced everywhere.'
+const description = 'vivo·keep — encrypted backups synced everywhere. A restic wrapper with multi-remote sync, SOPS/age secrets, scheduling, one-command restore, and a macOS menu bar app that shows whether your backups are healthy.'
+const url = new URL('/', Astro.site).href
+const image = new URL('/og.png', Astro.site).href
 ---
 
 <!DOCTYPE html>
@@ -19,10 +24,25 @@ import Footer from '../components/Footer.astro'
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="vivo·keep — encrypted backups synced everywhere. A restic wrapper with multi-remote sync, SOPS/age secrets, scheduling, one-command restore, and a macOS menu bar app that shows whether your backups are healthy." />
-  <title>vivo·keep — Encrypted backups. Synced everywhere.</title>
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="canonical" href={url} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1e2130" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="vivo·keep" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="vivo·keep: Encrypted backups. Synced everywhere." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
   <script is:inline>
     (function () {
       var theme = localStorage.getItem('theme') || 'system';
