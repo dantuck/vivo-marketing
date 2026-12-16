@@ -12,11 +12,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^6.0.0"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@unocss/astro": "latest",
-    "@unocss/preset-wind": "latest",
-    "unocss": "latest"
+    "@unocss/astro": "^66.14.0",
+    "@unocss/preset-wind": "^66.14.0",
+    "unocss": "^66.14.0"
   }
 }

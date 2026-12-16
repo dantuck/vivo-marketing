@@ -2,11 +2,20 @@
 import DotLogo from './DotLogo.astro';
 const INSTALL_CMD = 'curl -sSf https://raw.githubusercontent.com/dantuck/vivo/main/install.sh | sh'
 
-const res = await fetch('https://crates.io/api/v1/crates/vivo', {
-  headers: { 'User-Agent': 'vivo-marketing-site (claudeai@danieltucker.dev)' },
-})
-const data = await res.json()
-const VERSION = `v${data.crate.newest_version}`
+// The newest release, read when the site is built. If crates.io cannot be reached the badge drops the number
+// rather than failing the whole deploy.
+let VERSION: string | null = null
+try {
+  const res = await fetch('https://crates.io/api/v1/crates/vivo', {
+    headers: { 'User-Agent': 'vivo-marketing-site' },
+  })
+  if (res.ok) {
+    const data = await res.json()
+    VERSION = data?.crate?.newest_version ? `v${data.crate.newest_version}` : null
+  }
+} catch {
+  // keep the badge without a number
+}
 ---
 
 <section class="hero" id="hero">
@@ -17,7 +26,7 @@ const VERSION = `v${data.crate.newest_version}`
 
     <div class="badge">
       <span class="badge-dot"></span>
-      {VERSION} — now on crates.io
+      {VERSION ? `${VERSION} — now on crates.io` : 'Now on crates.io'}
     </div>
 
     <h1>

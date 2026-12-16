@@ -16,7 +16,7 @@ let releases: Release[] = [];
 try {
   const res = await fetch(
     'https://raw.githubusercontent.com/dantuck/vivo/main/CHANGELOG.md',
-    { headers: { 'User-Agent': 'vivo-marketing-site (claudeai@danieltucker.dev)' } },
+    { headers: { 'User-Agent': 'vivo-marketing-site' } },
   );
   if (res.ok) {
     const text = await res.text();
