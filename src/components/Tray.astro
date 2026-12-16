@@ -104,7 +104,7 @@ const tasks = [
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-text);
     margin-bottom: 12px;
   }
 
@@ -186,8 +186,8 @@ const tasks = [
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 3px solid var(--accent);
-    color: var(--accent);
+    border: 3px solid var(--accent-text);
+    color: var(--accent-text);
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -199,7 +199,7 @@ const tasks = [
   .when { color: var(--muted); }
   .meter { height: 6px; border-radius: 3px; background: var(--bg3); overflow: hidden; }
   .meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-  .behind { font-size: 11px; color: #f59e0b; }
+  .behind { font-size: 11px; color: var(--warn); }
 
   .foot {
     display: flex;

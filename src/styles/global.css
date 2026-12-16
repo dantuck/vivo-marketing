@@ -4,11 +4,14 @@
   --bg3: #2d3148;
   --accent: #34d399;
   --accent2: #10b981;
+  --accent-text: #34d399;
   --text: #f1f5f9;
   --muted: #94a3b8;
   --border: #334155;
   --code-bg: #0d1117;
   --code-text: #e6edf3;
+  --code-muted: #94a3b8;
+  --warn: #f59e0b;
 }
 
 .light {
@@ -17,11 +20,13 @@
   --bg3: #e2e8f0;
   --accent: #10b981;
   --accent2: #059669;
+  --accent-text: #04744e;
   --text: #0f172a;
-  --muted: #64748b;
+  --muted: #586579;
   --border: #cbd5e1;
   --code-bg: #1e2130;
   --code-text: #e6edf3;
+  --warn: #b45309;
 }
 
 *, *::before, *::after {
