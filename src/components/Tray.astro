@@ -1,24 +1,6 @@
 ---
-const RELEASES = 'https://github.com/dantuck/vivo-tray/releases/latest'
-
-// The newest build, read when the site is built; the releases page is the fallback.
-let version: string | null = null
-let download = RELEASES
-try {
-  const res = await fetch('https://api.github.com/repos/dantuck/vivo-tray/releases/latest', {
-    headers: { 'User-Agent': 'vivo-marketing-site', Accept: 'application/vnd.github+json' },
-  })
-  if (res.ok) {
-    const release = await res.json()
-    const dmg = (release.assets ?? []).find((a: { name: string }) => a.name.endsWith('.dmg'))
-    if (dmg?.browser_download_url) {
-      download = dmg.browser_download_url
-      version = String(release.tag_name ?? '').replace(/^v/, '') || null
-    }
-  }
-} catch {
-  // keep the fallback
-}
+// The newest build, whatever it is: publish-release uploads every disk image a second time under this name.
+const DOWNLOAD = 'https://github.com/dantuck/vivo-tray/releases/latest/download/Vivo.dmg'
 
 const points = [
   {
@@ -68,7 +50,7 @@ const tasks = [
         </ul>
 
         <div class="cta">
-          <a href={download} class="btn-primary">Download for macOS{version ? ` · ${version}` : ''}</a>
+          <a href={DOWNLOAD} class="btn-primary">Download for macOS</a>
           <a href="https://github.com/dantuck/vivo-tray" target="_blank" rel="noopener" class="btn-secondary">
             View on GitHub
           </a>
